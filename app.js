@@ -38,7 +38,13 @@ app.post("/alunos", (req, res) => {
 })
 
 app.get("/alunos/:id", (req, res) => {
-    res.status(200).json(getStudent(req.params.id))
+    const student = getStudent(req.params.id)
+
+    if(!student){
+        return res.status(404).send("there is no student with this id")
+    }
+
+    res.status(200).json(student)
 })
 
 export default app;
