@@ -1,8 +1,9 @@
 import express from 'express';
 
 const app = express();
+app.use(express.json());
 
-const mockedAlunos = [
+let mockedAlunos = [
     {
         id : 1,
         nome: "pedro",
@@ -13,7 +14,7 @@ const mockedAlunos = [
     {
         id : 2,
         nome: "Felipe",
-        ra: "I dont know felps ra hahaha",
+        ra: "SC3055086",
         nota1: 10.0,
         nota2: 10.0
     }
@@ -25,6 +26,11 @@ app.get("/", (req, res) => {
 
 app.get("/alunos", (req, res) => {
     res.status(200).json(mockedAlunos);
+})
+
+app.post("/alunos", (req, res) => {
+    mockedAlunos.push(req.body)
+    res.status(201).send("congrats, you posted a student!");
 })
 
 export default app;
