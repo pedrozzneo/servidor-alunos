@@ -24,7 +24,7 @@ app.get("/", (req, res) => {
 })
 
 app.get("/alunos", (req, res) => {
-    res.status(200).send(mockedAlunos);
+    res.status(200).json(mockedAlunos);
 })
 
 export default app;
