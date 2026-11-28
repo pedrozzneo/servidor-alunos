@@ -20,6 +20,10 @@ let mockedAlunos = [
     }
 ]
 
+function getStudent(id){
+   return mockedAlunos.find(aluno => aluno.id == Number(id));
+}
+
 app.get("/", (req, res) => {
     res.status(200).send("successful request buddy!!");
 })
@@ -31,6 +35,10 @@ app.get("/alunos", (req, res) => {
 app.post("/alunos", (req, res) => {
     mockedAlunos.push(req.body)
     res.status(201).send("congrats, you posted a student!");
+})
+
+app.get("/alunos/:id", (req, res) => {
+    res.status(200).json(getStudent(req.params.id))
 })
 
 export default app;
