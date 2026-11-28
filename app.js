@@ -24,6 +24,14 @@ function getStudent(id){
    return mockedAlunos.find(aluno => aluno.id == Number(id));
 }
 
+function getIndex(id){
+    return mockedAlunos.findIndex(aluno => aluno.id == Number(id))
+}
+
+function removeStudent(id){
+    mockedAlunos = mockedAlunos.filter(aluno => aluno.id != id)
+}
+
 app.get("/", (req, res) => {
     res.status(200).send("successful request buddy!!");
 })
@@ -45,6 +53,29 @@ app.get("/alunos/:id", (req, res) => {
     }
 
     res.status(200).json(student)
+})
+
+app.put("/alunos/:id", (req, res) => {
+    let id = req.params.id
+    let index = getIndex(id)
+
+    if(index == -1){
+        res.status(404).send("student wasnt found")
+    }
+    
+    removeStudent(id);
+
+    let alunoData = req.body;
+    let aluno = {
+        id : Number(id),
+        nome: alunoData.nome,
+        ra: alunoData.ra,
+        nota1: alunoData.nota1,
+        nota2: alunoData.nota2
+    };
+
+    mockedAlunos.push(aluno);
+    res.status(200).send("student was updated!!");
 })
 
 export default app;
